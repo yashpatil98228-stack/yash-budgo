@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgo | AI-Powered Student Budgeting</title>
+    <meta name="description" content="Budgo: The futuristic, antigravity-style expense tracker for college students. Get AI guidance, smart hints, and track your spending with ease.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar glass">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">Budgo</span>
+            </div>
+            <div class="dev-tag">DESIGN BY <span class="yash-name">YASH PATIL</span></div>
+            <ul class="nav-links">
+                <li class="active" data-section="dashboard"><i class="fas fa-th-large"></i> Dashboard</li>
+                <li data-section="expenses"><i class="fas fa-wallet"></i> Expenses</li>
+                <li data-section="loans"><i class="fas fa-hand-holding-usd"></i> Loans Hub</li>
+                <li data-section="students"><i class="fas fa-user-graduate"></i> Students</li>
+                <li data-section="ai-insights"><i class="fas fa-robot"></i> AI Insights</li>
+            </ul>
+            <div class="user-profile-mini">
+                <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="User" id="current-user-img">
+                <div class="user-info">
+                    <p class="name" id="current-user-name">Select Student</p>
+                    <div id="real-time-widget" class="time-widget">
+                        <span id="current-time">00:00:00</span>
+                        <span id="current-date">Jan 01, 2026</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header>
+                <div class="welcome">
+                    <h1 id="greeting">Hello, Explorer!</h1>
+                    <p class="subtitle">Ready to optimize your cosmic credits?</p>
+                </div>
+                <div class="header-actions">
+                    <div id="over-goal-alert" class="alert-banner glass" style="display: none;">
+                        ⚠️ WARNING: SPENDING OVER LIMIT! MISSION COMPROMISED.
+                    </div>
+                    <button class="btn-secondary" id="manual-reset-btn" style="border-color: var(--accent-pink); color: var(--accent-pink);">Reset Ops</button>
+                    <button class="btn-primary" id="add-expense-btn">+ New Expense</button>
+                    <div class="notification-bell">
+                        <span class="pulse"></span>
+                        🔔
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page active">
+                <div class="stats-grid">
+                    <div class="stat-card glass floating" style="--delay: 0s">
+                        <div class="stat-icon allowance">💰</div>
+                        <div class="stat-content">
+                            <h3>Allowance</h3>
+                            <p class="amount" id="dash-allowance">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass floating" style="--delay: 0.2s">
+                        <div class="stat-icon spent">💸</div>
+                        <div class="stat-content">
+                            <h3>Total Spent</h3>
+                            <p class="amount" id="dash-spent">₹0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass floating" style="--delay: 0.4s">
+                        <div class="stat-icon goal">🎯</div>
+                        <div class="stat-content">
+                            <h3>Saving Goal</h3>
+                            <p class="amount" id="dash-goal">₹0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Goal Sync -->
+                <!-- Mission Goal Sync & Communications -->
+                <div class="main-grid">
+                    <div class="goal-setting glass">
+                        <h3>🎯 Monthly Saving Target (₹)</h3>
+                        <div class="goal-input-row">
+                            <input type="number" id="goal-amount-input" placeholder="Target">
+                            <button class="btn-primary" id="set-goal-btn">Sync</button>
+                        </div>
+                    </div>
+
+                    <div class="comms-box glass">
+                        <h3>📱 Mission Comms (WhatsApp)</h3>
+                        <div class="goal-input-row">
+                            <input type="tel" id="mobile-input" placeholder="+91 1234567890">
+                            <button class="btn-secondary" id="whatsapp-summary-btn">Daily Report</button>
+                        </div>
+                        <p style="font-size:10px; color:var(--text-muted); margin-top:10px">Send today's resource usage to your secure frequency.</p>
+                    </div>
+                </div>
+
+                <div class="categories-row">
+                    <div class="cat-card glass" data-cat="food">
+                        <div class="cat-icon">🍔</div>
+                        <h4>Food</h4>
+                        <p id="cat-food">₹0</p>
+                    </div>
+                    <div class="cat-card glass" data-cat="college">
+                        <div class="cat-icon">📚</div>
+                        <h4>College</h4>
+                        <p id="cat-college">₹0</p>
+                    </div>
+                    <div class="cat-card glass" data-cat="transport">
+                        <div class="cat-icon">🚌</div>
+                        <h4>Transport</h4>
+                        <p id="cat-transport">₹0</p>
+                    </div>
+                    <div class="cat-card glass" data-cat="social">
+                        <div class="cat-icon">🎉</div>
+                        <h4>Social</h4>
+                        <p id="cat-social">₹0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights Section -->
+            <section id="ai-insights" class="page">
+                <div class="section-header">
+                    <h2>Nora AI Intelligence Hub</h2>
+                    <p>Get personalized saving advice and chat with Nora.</p>
+                </div>
+                <div class="main-grid">
+                    <div class="chart-container glass">
+                        <div class="chart-header">
+                            <h2>Expense Allocation</h2>
+                            <p>Resource Optimization View</p>
+                        </div>
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+
+                    <div class="ai-box glass">
+                        <div class="ai-header">
+                            <span class="ai-chip">NORA AI CHAT</span>
+                            <h2>Nora AI</h2>
+                        </div>
+                        <div class="ai-chat-area" id="ai-chat-container">
+                            <div class="ai-message" id="ai-greeting">
+                                "Namaste! I'm Nora. Select a student to start our mission! How can I help you save today?"
+                            </div>
+                        </div>
+                        <div class="ai-chat-input">
+                            <input type="text" id="ai-input-field" placeholder="Ask for a saving idea...">
+                            <button id="ai-send-btn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="page">
+                <div class="section-header">
+                    <h2>Student Galactic Base</h2>
+                    <button class="btn-secondary" id="open-add-student">Add Student</button>
+                </div>
+                <div class="student-list" id="student-list-container">
+                    <!-- JS populated -->
+                </div>
+            </section>
+
+             <!-- Loans Section -->
+             <section id="loans" class="page">
+                <div class="section-header">
+                    <h2>Credit & DebtsHub</h2>
+                    <p>Track resources lent to or borrowed from other explorers.</p>
+                </div>
+                <div class="loans-controls glass">
+                    <div class="loan-input-row">
+                        <input type="text" id="loan-person" placeholder="Friend's Name">
+                        <input type="number" id="loan-amount" placeholder="Amount (₹)">
+                        <select id="loan-type">
+                            <option value="given">I Given (Lent)</option>
+                            <option value="taken">I Taken (Borrowed)</option>
+                        </select>
+                        <button class="btn-primary" id="add-loan-btn">Initialize Loan</button>
+                    </div>
+                </div>
+                <div class="expense-log glass" id="loan-log-table" style="margin-top:20px">
+                    <!-- Loan history here -->
+                </div>
+            </section>
+
+             <!-- Expenses Section -->
+             <section id="expenses" class="page">
+                <div class="section-header">
+                    <h2>Mission Log (Expenses)</h2>
+                </div>
+                <div class="expense-log glass" id="expense-log-table">
+                    <!-- Table structure here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content glass">
+            <h2>New Student Registration</h2>
+            <form id="student-form">
+                <div class="input-group">
+                    <label>Explorer Name</label>
+                    <input type="text" id="student-name" required placeholder="Enter name">
+                </div>
+                <div class="input-group">
+                    <label>Monthly Allowance (₹)</label>
+                    <input type="number" id="student-allowance" required placeholder="5000">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-ghost closeModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Initialize Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="expense-modal" class="modal">
+        <div class="modal-content glass">
+            <h2>Log Resource Usage</h2>
+            <form id="expense-form">
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="expense-category">
+                        <option value="food">Food & Groceries</option>
+                        <option value="college">Notes & Stationery</option>
+                        <option value="transport">Transport</option>
+                        <option value="social">Friends & Social</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="expense-amount" required placeholder="0.00">
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <input type="text" id="expense-desc" placeholder="Pizza, Books, etc.">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-ghost closeModal">Abort</button>
+                    <button type="submit" class="btn-primary">Confirm Log</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
